@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap");
+
+@font-face {
+  font-family: "思源宋体";
+  src: url("/fonts/SourceHanSerifCN-Regular-1.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "思源宋体";
+  src: url("/fonts/SourceHanSerifCN-SemiBold-7.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aa美人篆：简繁版优先，基础版回退（作展示字体缺字回退） */
+@font-face {
+  font-family: "Aa美人篆（简繁）";
+  src: url("/fonts/AaMeiRenZhuan-JianFan-2.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aa美人篆";
+  src: url("/fonts/AaMeiRenZhuan-2.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 每屏最大字号：字悦影印宋 */
+@font-face {
+  font-family: "字悦影印宋";
+  src: url("/fonts/ZiYueYingYinSong-2.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+/*
+ * 正文默认：思源宋体。展示层也回到思源宋体，保留现有字体作为回退。
+ */
+@theme {
+  /* 背景色 — Mode A: 深炭色（专注/沉浸） per D-01 */
+  --color-bg-mode-a-start: #141414;
+  --color-bg-mode-a-end: #1c1b26;
+
+  /* 背景色 — Mode B: 深钴蓝（陪伴/温暖） per D-01 */
+  --color-bg-mode-b-start: #0d1f6e;
+  --color-bg-mode-b-end: #1a3a8f;
+  /* 文字 per D-04 */
+  --color-text-primary: #16110c;
+  --color-text-secondary: #4f4337;
+
+  /* 猫咪占位符 per D-03 */
+  --color-cat-peach: #f5dfc8;
+
+  /* 暖色点缀 per D-04 */
+  --color-accent-warm: #ffb060;
+  --color-accent-rose: #ff8fa0;
+
+  /* Overlay backdrop */
+  --color-overlay-backdrop: rgba(0, 0, 0, 0.6);
+
+  --font-family-base: "思源宋体", "字悦影印宋", "Aa美人篆（简繁）", "Aa美人篆", "DM Sans", ui-serif, system-ui, sans-serif;
+  --font-sans: "思源宋体", "字悦影印宋", "Aa美人篆（简繁）", "Aa美人篆", "DM Sans", ui-serif, system-ui, sans-serif;
+  --font-family-display: "思源宋体", "字悦影印宋", "Aa美人篆（简繁）", "Aa美人篆", "DM Sans", ui-serif, system-ui, sans-serif;
+  --font-display: "思源宋体", "字悦影印宋", "Aa美人篆（简繁）", "Aa美人篆", "DM Sans", ui-serif, system-ui, sans-serif;
+
+  /* 视口尺寸 — iPhone 14 逻辑像素 per CLAUDE.md Pitfall 2 */
+  --viewport-width: 390px;
+  --viewport-height: 844px;
+
+  /* 动效 per D-10 — 缓慢柔和 300-500ms */
+  --duration-overlay: 400ms;
+  --ease-overlay: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 颗粒纹理 opacity（Mode B 下建议 0.06-0.10） */
+  --grain-opacity: 0.08;
+
+  /* Phase 3: 能量条颜色节点 */
+  --color-energy-node: rgba(255, 255, 255, 0.3);
+  --color-energy-node-done: #ffb060;
+
+  /* Phase 3: 步骤完成动效时长 */
+  --duration-step-complete: 1200ms;
+  --duration-celebration: 3000ms;
+}
+
+/* 全局基础样式 */
+body {
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  background: #0c0c0c;
+}
